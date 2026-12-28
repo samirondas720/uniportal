@@ -1,68 +1,73 @@
-const CACHE_NAME = "uniportal-v1";
+const CACHE_NAME = "uniportal-v2";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
-    event.waitUntil(
-          caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-        );
-    self.skipWaiting();
+      event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+            );
+      self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-    event.waitUntil(
-          caches.keys().then((keys) =>
-                  Promise.all(
-                            keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-                          )
-                                 )
-        );
-    self.clients.claim();
+      event.waitUntil(
+              caches.keys().then((keys) =>
+                        Promise.all(
+                                    keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                                  )
+                                     )
+            );
+      self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-    if (event.request.method !== "GET") return;
+      if (event.request.method !== "GET") return;
 
-    const isHTML =
-          event.request.mode === "navigate" ||
-          (event.request.headers.get("accept") || "").includes("text/html");
+      const url = new URL(event.request.url);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
-    if (isHTML) {
-          event.respondWith(
-                  new Promise((resolve) => {
-                            const timeoutId = setTimeout(() => {
-                                        caches.match("./index.html").then((cached) => {
-                                                      if (cached) resolve(cached);
-                                        });
-                            }, 3000);
+      const isHTML =
+              event.request.mode === "navigate" ||
+              (event.request.headers.get("accept") || "").includes("text/html");
 
-                            fetch(event.request)
-                              .then((response) => {
-                                            clearTimeout(timeoutId);
-                                            const copy = response.clone();
-                                            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                                            resolve(response);
-                              })
-                              .catch(() => {
-                                            clearTimeout(timeoutId);
-                                            caches.match("./index.html").then((cached) => resolve(cached));
-                              });
-                  })
-                );
-          return;
-    }
+      if (isHTML) {
+              event.respondWith(
+                        new Promise((resolve) => {
+                                    const timeoutId = setTimeout(() => {
+                                                  caches.match("./index.html").then((cached) => {
+                                                                  if (cached) resolve(cached);
+                                                  });
+                                    }, 3000);
 
-    event.respondWith(
-          caches.match(event.request).then((cached) => {
-                  if (cached) return cached;
-                  return fetch(event.request)
-                    .then((response) => {
-                                if (response.ok) {
-                                              const copy = response.clone();
-                                              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                                }
-                                return response;
-                    })
-                    .catch(() => caches.match("./index.html"));
-          })
-        );
+                                    fetch(event.request)
+                                      .then((response) => {
+                                                      clearTimeout(timeoutId);
+                                                      if (response.ok) {
+                                                                        const copy = response.clone();
+                                                                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                                                      }
+                                                      resolve(response);
+                                      })
+                                      .catch(() => {
+                                                      clearTimeout(timeoutId);
+                                                      caches.match("./index.html").then((cached) => resolve(cached));
+                                      });
+                        })
+                      );
+              return;
+      }
+
+      event.respondWith(
+              caches.match(event.request).then((cached) => {
+                        if (cached) return cached;
+                        return fetch(event.request)
+                          .then((response) => {
+                                        if (response.ok && url.origin === self.location.origin) {
+                                                        const copy = response.clone();
+                                                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                                        }
+                                        return response;
+                          })
+                          .catch(() => caches.match("./index.html"));
+              })
+            );
 });
