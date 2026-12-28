@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="light">
 <head>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UniPortal — Class Routine & Bus Schedule</title>
@@ -923,6 +926,26 @@
         renderDashboard();
       }
     }, 30000);
+  </script>
+  <div id="offline-banner" role="status" aria-live="polite"
+         class="hidden fixed top-0 inset-x-0 z-50 bg-amber-500 text-white text-center text-xs font-medium py-1">
+      Offline Mode — Showing saved schedule
+  </div>div>
+
+  <script>
+      if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                    navigator.serviceWorker.register("./sw.js").catch(() => {});
+            });
+      }
+
+      const banner = document.getElementById("offline-banner");
+      function syncOnlineStatus() {
+            if (!banner) return;
+            banner.classList.toggle("hidden", navigator.onLine);
+      }
+      window.addEventListener("online", syncOnlineStatus);
+      window.addEventListener("offline", syncOnlineStatus);
   </script>
 </body>
 </html>
