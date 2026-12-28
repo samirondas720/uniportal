@@ -1,4 +1,4 @@
-const CACHE_NAME = "uniportal-v4";
+const CACHE_NAME = "uniportal-v5";
 const CORE_ASSETS = [
         "./",
         "./index.html",
