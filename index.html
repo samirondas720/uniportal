@@ -211,18 +211,34 @@
         <div id="full-week-container" class="space-y-3"></div>
       </section>
 
+      <!-- TAB 3: FULL WEEK BUS SCHEDULE -->
+      <section id="tab-buses" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">Full Week Bus Schedule</h2>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">All 4 Routes · 2026</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+          <button type="button" data-bus-day="weekday" class="bus-day-tab py-1.5 rounded-lg text-[11px] font-bold transition">Sun–Thu</button>
+          <button type="button" data-bus-day="friday" class="bus-day-tab py-1.5 rounded-lg text-[11px] font-semibold transition">Friday</button>
+          <button type="button" data-bus-day="saturday" class="bus-day-tab py-1.5 rounded-lg text-[11px] font-semibold transition">Saturday</button>
+        </div>
+
+        <div id="all-routes-container" class="space-y-3"></div>
+      </section>
+
       <!-- Developer Credit -->
       <footer class="pt-2 pb-1 text-center">
         <p class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
-          Developed by <span class="font-semibold text-slate-600 dark:text-slate-300">Samiron</span>
+          Developed by <span class="font-semibold text-slate-600 dark:text-slate-300">Samiron</span><span class="text-slate-400 dark:text-slate-500">™</span>
         </p>
       </footer>
 
     </main>
 
-    <!-- Bottom Navigation Bar (2 Tabs) -->
+    <!-- Bottom Navigation Bar (3 Tabs) -->
     <nav class="sticky bottom-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2">
-      <div class="grid grid-cols-2 gap-1">
+      <div class="grid grid-cols-3 gap-1">
         <button data-tab="home" type="button" class="nav-tab-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/50 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
@@ -237,6 +253,14 @@
           </svg>
           <span class="text-[11px] font-semibold">Full Week</span>
         </button>
+
+        <button data-tab="buses" type="button" class="nav-tab-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="4" y="3" width="16" height="15" rx="2" />
+            <path d="M4 11h16M8 18v2m8-2v2M8 14h.01M16 14h.01" stroke-linecap="round" />
+          </svg>
+          <span class="text-[11px] font-semibold">Bus Schedule</span>
+        </button>
       </div>
     </nav>
   </div>
@@ -248,6 +272,17 @@
     const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const COURSE_TITLES = {
+      'EEE-2121': 'Electronic Devices and Circuits',
+      'EEE-2122': 'Electronic Devices and Circuits Sessional',
+      'CSE-3111': 'Object Oriented Programming',
+      'CSE-3112': 'Object-Oriented Programming Sessional',
+      'CSE-3121': 'Computer Architecture and Design',
+      'MAT-3151': 'Statistics and Probability',
+      'CSE-3113': 'Database Management System',
+      'CSE-3114': 'Database Management System Sessional',
+    };
 
     const CLASSES_DATA = {
       Saturday: [
@@ -262,8 +297,8 @@
         { course_code: 'MAT-3151', course_name: 'Teacher: SRR', room: 'RAB-304', start_time: '14:10', end_time: '15:10' },
       ],
       Monday: [
-        { course_code: 'CSE-3112', course_name: 'Teacher: JAC', room: 'ACL-3', start_time: '10:50', end_time: '11:50' },
-        { course_code: 'CSE-3111', course_name: 'Teacher: JAC', room: 'RKB-404', start_time: '11:50', end_time: '12:50' },
+        { course_code: 'CSE-3111', course_name: 'Teacher: JAC', room: 'RKB-404', start_time: '10:50', end_time: '11:50' },
+        { course_code: 'CSE-3112', course_name: 'Teacher: JAC', room: 'ACL-3', start_time: '11:50', end_time: '12:50' },
         { course_code: 'CSE-3113', course_name: 'Teacher: ASD', room: 'RKB-404', start_time: '14:10', end_time: '15:10' },
         { course_code: 'CSE-3114', course_name: 'Teacher: ASD', room: 'ACL-1', start_time: '15:10', end_time: '16:10' },
       ],
@@ -274,8 +309,8 @@
       Wednesday: [],
       Thursday: [],
       Friday: [
-        { course_code: 'CSE-3121', course_name: 'Teacher: BPK', room: 'RAB-306', start_time: '10:50', end_time: '11:50' },
-        { course_code: 'EEE-2121', course_name: 'Teacher: MFA', room: 'RKB-404', start_time: '11:50', end_time: '12:50' },
+        { course_code: 'CSE-3121', course_name: 'Teacher: BPK', room: 'RKB-404', start_time: '10:50', end_time: '11:50' },
+        { course_code: 'EEE-2121', course_name: 'Teacher: MFA', room: 'RAB-306', start_time: '11:50', end_time: '12:50' },
       ],
     };
 
@@ -299,6 +334,20 @@
               from_campus: ['12:25', '14:20', '16:20'],
             },
           },
+          bus_counts: {
+            weekday: {
+              to_campus: { '08:00': 3, '09:00': 2, '10:00': 2, '11:00': 2, '12:20': 2 },
+              from_campus: { '11:20': 1, '12:25': 2, '13:30': 2, '14:20': 1, '16:20': 4 },
+            },
+            friday: {
+              to_campus: { '08:00': 2, '09:00': 1, '10:00': 1 },
+              from_campus: { '11:20': 2, '14:20': 2, '16:20': 2 },
+            },
+            saturday: {
+              to_campus: { '08:00': 2, '09:00': 2, '10:00': 2, '11:00': 2 },
+              from_campus: { '12:25': 2, '14:20': 2, '16:20': 2 },
+            },
+          },
         },
         {
           route_number: 'Route 02',
@@ -316,6 +365,20 @@
             saturday: {
               to_campus: ['08:00', '09:00', '10:00', '11:00'],
               from_campus: ['12:25', '14:20', '16:20'],
+            },
+          },
+          bus_counts: {
+            weekday: {
+              to_campus: { '08:00': 5, '09:00': 2, '10:00': 2, '11:00': 2, '12:20': 2 },
+              from_campus: { '11:20': 1, '12:25': 3, '13:30': 2, '14:20': 1, '16:20': 5 },
+            },
+            friday: {
+              to_campus: { '08:00': 2, '09:00': 1, '10:00': 1 },
+              from_campus: { '11:20': 4, '14:20': 4, '16:20': 4 },
+            },
+            saturday: {
+              to_campus: { '08:00': 2, '09:00': 2, '10:00': 2, '11:00': 2 },
+              from_campus: { '12:25': 4, '14:20': 4, '16:20': 4 },
             },
           },
         },
@@ -337,6 +400,20 @@
               from_campus: ['14:20', '16:20'],
             },
           },
+          bus_counts: {
+            weekday: {
+              to_campus: { '08:00': 1, '09:00': 1, '10:00': 1, '11:00': 1, '12:20': 1 },
+              from_campus: { '11:20': 1, '12:25': 1, '13:30': 1, '14:20': 1, '16:20': 1 },
+            },
+            friday: {
+              to_campus: { '08:00': 1, '09:00': 1, '10:00': 1 },
+              from_campus: { '14:20': 1, '16:20': 1 },
+            },
+            saturday: {
+              to_campus: { '08:00': 1, '09:00': 1, '10:00': 1, '11:00': 1 },
+              from_campus: { '14:20': 1, '16:20': 1 },
+            },
+          },
         },
         {
           route_number: 'Route 04',
@@ -356,9 +433,27 @@
               from_campus: ['12:25', '14:20', '16:20'],
             },
           },
+          bus_counts: {
+            weekday: {
+              to_campus: { '08:00': 5, '09:00': 2, '10:00': 2, '11:00': 2, '12:20': 2 },
+              from_campus: { '11:20': 1, '12:25': 2, '13:30': 2, '14:20': 1, '16:20': 5 },
+            },
+            friday: {
+              to_campus: { '08:00': 2, '09:00': 1, '10:00': 1 },
+              from_campus: { '11:20': 4, '14:20': 4, '16:20': 4 },
+            },
+            saturday: {
+              to_campus: { '08:00': 2, '09:00': 2, '10:00': 2, '11:00': 2 },
+              from_campus: { '12:25': 4, '14:20': 4, '16:20': 4 },
+            },
+          },
         },
       ],
     };
+
+    function getBusCountLabel(count) {
+      return `${count} ${count === 1 ? 'bus' : 'buses'}`;
+    }
 
     function getBusDayKey(dayName) {
       if (dayName === 'Friday') return 'friday';
@@ -381,6 +476,7 @@
       simDay: 'Monday',
       simTime: '11:49',
       activeTab: 'home',
+      activeBusDay: getBusDayKey(DAY_NAMES[new Date().getDay()]),
     };
 
     // Validate stored route exists in data
@@ -577,14 +673,12 @@
 
           <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 dark:from-indigo-700 dark:to-slate-800 text-white rounded-2xl p-4 shadow-lg shadow-indigo-500/20">
             <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold leading-snug">${ongoing.course_code}: ${ongoing.course_name}</h3>
-                <p class="text-xs text-indigo-100/90 mt-1 flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
-                    <circle cx="12" cy="11" r="2" />
-                  </svg>
-                  Room: ${ongoing.room}
+              <div class="min-w-0">
+                <h3 class="text-sm font-bold leading-snug">${ongoing.course_code}: ${COURSE_TITLES[ongoing.course_code] || ''}</h3>
+                <p class="text-xs text-indigo-100/90 mt-1">${ongoing.course_name}</p>
+                <p class="text-xs text-indigo-100/90 mt-0.5">Room: <span class="font-medium text-white">${ongoing.room}</span></p>
+                <p class="text-xs font-semibold text-white mt-1.5">
+                  Time: ${format12HourCompact(ongoing.start_time)} – ${format12HourCompact(ongoing.end_time)}
                 </p>
               </div>
               <span class="shrink-0 text-[11px] font-bold bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full">
@@ -592,8 +686,7 @@
               </span>
             </div>
 
-            <div class="flex items-center justify-between text-[11px] text-indigo-100/90 mt-3 mb-1.5">
-              <span class="font-medium">${format12HourCompact(ongoing.start_time)} – ${format12HourCompact(ongoing.end_time)}</span>
+            <div class="flex items-center justify-end text-[11px] text-indigo-100/90 mt-3 mb-1.5">
               <span class="font-semibold">${pct}% complete</span>
             </div>
 
@@ -626,8 +719,9 @@
       card.innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${next.course_code}: ${next.course_name}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Room: <span class="font-medium text-slate-700 dark:text-slate-300">${next.room}</span></p>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${next.course_code}: ${COURSE_TITLES[next.course_code] || ''}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${next.course_name}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Room: <span class="font-medium text-slate-700 dark:text-slate-300">${next.room}</span></p>
             <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1.5">
               Time: ${format12HourCompact(next.start_time)} – ${format12HourCompact(next.end_time)}
             </p>
@@ -684,14 +778,20 @@
         return;
       }
 
+      const dirCounts = (route.bus_counts && route.bus_counts[dayKey] && route.bus_counts[dayKey][effectiveDir === 'to' ? 'to_campus' : 'from_campus']) || {};
       const labels = ['Next Bus', 'Later', 'Last'];
       listEl.innerHTML = upcoming.map((item, idx) => {
         const badgeClass = getUrgencyBadgeClass(item.diff);
+        const count = dirCounts[item.time];
+        const countBadge = count ? `<span class="text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/60 px-2 py-0.5 rounded-full whitespace-nowrap">${getBusCountLabel(count)}</span>` : '';
         return `
           <div class="py-2.5 first:pt-1 last:pb-0.5 flex items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">${labels[idx]}</span>
-              <p class="text-sm font-bold text-slate-900 dark:text-white tabular-nums">${format12Hour(item.time)}</p>
+              <div class="flex items-center gap-2 mt-0.5">
+                <p class="text-sm font-bold text-slate-900 dark:text-white tabular-nums">${format12Hour(item.time)}</p>
+                ${countBadge}
+              </div>
             </div>
             <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${badgeClass}">
               ${item.diff === 0 ? 'Leaving now' : `In ${formatDuration(item.diff)}`}
@@ -733,6 +833,10 @@
 
       const recommended = candidates.length > 0 ? candidates[candidates.length - 1] : { time: tmrToCampus[0] };
 
+      const tmrToCounts = (route.bus_counts && route.bus_counts[tmrDayKey] && route.bus_counts[tmrDayKey].to_campus) || {};
+      const recCount = tmrToCounts[recommended.time];
+      const recCountText = recCount ? ` · ${getBusCountLabel(recCount)}` : '';
+
       // Display clean single line with NO "Why" text
       busBanner.classList.remove('hidden');
       busBanner.innerHTML = `
@@ -740,7 +844,7 @@
           <rect x="4" y="3" width="16" height="15" rx="2" />
           <path d="M4 11h16M8 18v2m8-2v2M8 14h.01M16 14h.01" stroke-linecap="round" />
         </svg>
-        <span>Morning Bus: ${format12Hour(recommended.time)} (${route.origin} → Campus)</span>
+        <span>Morning Bus: ${format12Hour(recommended.time)} (${route.origin} → Campus)${recCountText}</span>
       `;
 
       // Render chronological class list
@@ -785,35 +889,58 @@
 
     function renderAllRoutes() {
       const container = document.getElementById('all-routes-container');
-      container.innerHTML = BUSES_DATA.routes.map(r => `
-        <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">${r.route_number}</h3>
-            <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
-              ${r.origin}
-            </span>
-          </div>
+      const dayKey = state.activeBusDay || 'weekday';
 
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-            <span class="font-semibold text-slate-700 dark:text-slate-300">Stops:</span> ${r.stops.join(' → ')}
-          </p>
+      document.querySelectorAll('.bus-day-tab').forEach(btn => {
+        const isActive = btn.dataset.busDay === dayKey;
+        if (isActive) {
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm', 'font-bold');
+          btn.classList.remove('text-slate-500', 'dark:text-slate-400', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm', 'font-bold');
+          btn.classList.add('text-slate-500', 'dark:text-slate-400', 'font-semibold');
+        }
+      });
 
-          <div class="grid grid-cols-1 gap-2 pt-1 text-xs">
-            <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-2.5 border border-slate-100 dark:border-slate-700/50">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400 mb-1">To Campus</p>
-              <div class="flex flex-wrap gap-1.5">
-                ${r.to_campus.map(t => `<span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 tabular-nums">${format12HourCompact(t)}</span>`).join('')}
+      const renderChips = (times, counts) => times.map(t => {
+        const c = counts && counts[t];
+        const countTag = c ? `<span class="ml-1 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">×${c}</span>` : '';
+        return `<span class="inline-flex items-center px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 tabular-nums">${format12HourCompact(t)}${countTag}</span>`;
+      }).join('');
+
+      container.innerHTML = BUSES_DATA.routes.map(r => {
+        const sched = r.schedule[dayKey];
+        const counts = r.bus_counts[dayKey];
+        return `
+          <div class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">${r.route_number}</h3>
+              <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full">
+                ${r.origin}
+              </span>
+            </div>
+
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Via:</span> ${r.stops.join(' → ')}
+            </p>
+
+            <div class="grid grid-cols-1 gap-2 pt-0.5 text-xs">
+              <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-2.5 border border-slate-100 dark:border-slate-700/50">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400 mb-1.5">To Campus</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${renderChips(sched.to_campus, counts.to_campus)}
+                </div>
+              </div>
+              <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-2.5 border border-slate-100 dark:border-slate-700/50">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-1.5">From Campus</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${renderChips(sched.from_campus, counts.from_campus)}
+                </div>
               </div>
             </div>
-            <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-2.5 border border-slate-100 dark:border-slate-700/50">
-              <p class="text-[10px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-1">From Campus</p>
-              <div class="flex flex-wrap gap-1.5">
-                ${r.from_campus.map(t => `<span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 tabular-nums">${format12HourCompact(t)}</span>`).join('')}
-              </div>
-            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderDashboard() {
@@ -833,6 +960,7 @@
       const sections = {
         home: document.getElementById('tab-home'),
         week: document.getElementById('tab-week'),
+        buses: document.getElementById('tab-buses'),
       };
 
       Object.entries(sections).forEach(([key, el]) => {
@@ -908,6 +1036,14 @@
         renderDashboard();
       });
 
+      // Full week bus day filter tabs
+      document.querySelectorAll('.bus-day-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeBusDay = btn.dataset.busDay;
+          renderAllRoutes();
+        });
+      });
+
       // Bottom nav tab clicks
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -918,6 +1054,7 @@
     initTheme();
     populateRouteDropdowns();
     renderFullWeek();
+    renderAllRoutes();
     initEvents();
     renderDashboard();
 
@@ -947,6 +1084,7 @@
       }
       window.addEventListener("online", syncOnlineStatus);
       window.addEventListener("offline", syncOnlineStatus);
+      syncOnlineStatus();
   </script>
 </body>
 </html>
