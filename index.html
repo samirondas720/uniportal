@@ -287,32 +287,31 @@
 
     const CLASSES_DATA = {
       Saturday: [
-        { course_code: 'MAT-3151', course_name: 'Teacher: SRR', room: 'RAB-306', start_time: '10:50', end_time: '11:50' },
-        { course_code: 'EEE-2121', course_name: 'Teacher: MFA', room: 'RKB-407', start_time: '11:50', end_time: '12:50' },
-        { course_code: 'EEE-2122', course_name: 'Teacher: UMP', room: 'ECL-1', start_time: '13:10', end_time: '14:10' },
-        { course_code: 'CSE-3113', course_name: 'Teacher: ASD', room: 'RAB-302', start_time: '14:10', end_time: '15:10' },
-        { course_code: 'CSE-3114', course_name: 'Teacher: ASD', room: 'ACL-3', start_time: '15:10', end_time: '16:10' },
+        { course_code: 'CSE-3121', course_name: 'Teacher: BPK', room: 'RAB-304', start_time: '08:50', end_time: '09:50' },
+        { course_code: 'CSE-3113', course_name: 'Teacher: ASD', room: 'RAB-401', start_time: '09:50', end_time: '10:50' },
+        { course_code: 'CSE-3114', course_name: 'Teacher: ASD', room: 'ACL-1', start_time: '10:50', end_time: '11:50' },
       ],
-      Sunday: [
-        { course_code: 'CSE-3121', course_name: 'Teacher: BPK', room: 'RAB-302', start_time: '13:10', end_time: '14:10' },
-        { course_code: 'MAT-3151', course_name: 'Teacher: SRR', room: 'RAB-304', start_time: '14:10', end_time: '15:10' },
-      ],
-      Monday: [
-        { course_code: 'CSE-3111', course_name: 'Teacher: JAC', room: 'RKB-404', start_time: '10:50', end_time: '11:50' },
-        { course_code: 'CSE-3112', course_name: 'Teacher: JAC', room: 'ACL-3', start_time: '11:50', end_time: '12:50' },
-        { course_code: 'CSE-3113', course_name: 'Teacher: ASD', room: 'RKB-404', start_time: '14:10', end_time: '15:10' },
-        { course_code: 'CSE-3114', course_name: 'Teacher: ASD', room: 'ACL-1', start_time: '15:10', end_time: '16:10' },
-      ],
+      Sunday: [],
+      Monday: [],
       Tuesday: [
-        { course_code: 'CSE-3111', course_name: 'Teacher: JAC', room: 'RKB-303', start_time: '08:50', end_time: '09:50' },
-        { course_code: 'CSE-3112', course_name: 'Teacher: JAC', room: 'ACL-3', start_time: '09:50', end_time: '10:50' },
+        { course_code: 'CSE-3111', course_name: 'Teacher: JAC', room: 'RAB-306', start_time: '10:50', end_time: '11:50' },
+        { course_code: 'CSE-3112', course_name: 'Teacher: JAC', room: 'ACL-2', start_time: '11:50', end_time: '12:50' },
+        { course_code: 'MAT-3151', course_name: 'Teacher: SRR', room: 'RKB-106', start_time: '14:10', end_time: '15:10' },
+        { course_code: 'EEE-2121', course_name: 'Teacher: MFA', room: 'RKB-404', start_time: '15:10', end_time: '16:10' },
       ],
-      Wednesday: [],
-      Thursday: [],
-      Friday: [
-        { course_code: 'CSE-3121', course_name: 'Teacher: BPK', room: 'RKB-404', start_time: '10:50', end_time: '11:50' },
-        { course_code: 'EEE-2121', course_name: 'Teacher: MFA', room: 'RAB-306', start_time: '11:50', end_time: '12:50' },
+      Wednesday: [
+        { course_code: 'EEE-2122', course_name: 'Teacher: UMP', room: 'ECL-1', start_time: '08:50', end_time: '09:50' },
+        { course_code: 'EEE-2121', course_name: 'Teacher: MFA', room: 'RKB-303', start_time: '09:50', end_time: '10:50' },
+        { course_code: 'CSE-3111', course_name: 'Teacher: JAC', room: 'RKB-106', start_time: '10:50', end_time: '11:50' },
+        { course_code: 'CSE-3112', course_name: 'Teacher: JAC', room: 'ACL-3', start_time: '11:50', end_time: '12:50' },
       ],
+      Thursday: [
+        { course_code: 'CSE-3113', course_name: 'Teacher: ASD', room: 'RAB-304', start_time: '10:50', end_time: '11:50' },
+        { course_code: 'CSE-3114', course_name: 'Teacher: ASD', room: 'ACL-3', start_time: '11:50', end_time: '12:50' },
+        { course_code: 'MAT-3151', course_name: 'Teacher: SRR', room: 'RKB-402', start_time: '14:10', end_time: '15:10' },
+        { course_code: 'CSE-3121', course_name: 'Teacher: BPK', room: 'RAB-111 (LL)', start_time: '15:10', end_time: '16:10' },
+      ],
+      Friday: [],
     };
 
     const BUSES_DATA = {
@@ -870,7 +869,7 @@
 
     function renderFullWeek() {
       const container = document.getElementById('full-week-container');
-      const days = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Friday'];
+      const days = ['Saturday', 'Tuesday', 'Wednesday', 'Thursday'];
 
       container.innerHTML = days.map(day => {
         const list = (CLASSES_DATA[day] || []).slice().sort((a, b) => toMinutes(a.start_time) - toMinutes(b.start_time));
