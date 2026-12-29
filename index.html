@@ -1074,26 +1074,12 @@
       }
     }, 30000);
   </script>
-  <div id="offline-banner" role="status" aria-live="polite"
-         class="hidden fixed top-0 inset-x-0 z-50 bg-amber-500 text-white text-center text-xs font-medium py-1">
-      Offline Mode — Showing saved schedule
-  </div>
-
   <script>
       if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
                     navigator.serviceWorker.register("./sw.js").catch(() => {});
             });
       }
-
-      const banner = document.getElementById("offline-banner");
-      function syncOnlineStatus() {
-            if (!banner) return;
-            banner.classList.toggle("hidden", navigator.onLine);
-      }
-      window.addEventListener("online", syncOnlineStatus);
-      window.addEventListener("offline", syncOnlineStatus);
-      syncOnlineStatus();
   </script>
 </body>
 </html>
